@@ -25,7 +25,7 @@ corepack_version=0.37.0
 # Reuse existing nodebuilder-postgresql container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-postgresql; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-postgresql -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0
+    buildah from --name nodebuilder-postgresql -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.1
     buildah run nodebuilder-postgresql sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
